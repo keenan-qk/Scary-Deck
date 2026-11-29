@@ -392,7 +392,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4111236702358613415
 RectTransform:
   m_ObjectHideFlags: 0
@@ -400,7 +400,7 @@ RectTransform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 413773007788911830}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.75, y: 0.95, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1571,8 +1571,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5311000255579410674}
-  - {fileID: 4111236702358613415}
   - {fileID: 241522025810375676}
+  - {fileID: 4111236702358613415}
   m_Father: {fileID: 3764352235087780350}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
@@ -2146,6 +2146,7 @@ MonoBehaviour:
   card3Black: {fileID: 3299389474652639011}
   reloadPanel: {fileID: 855966076083084955}
   reloadWipe: {fileID: 8819731404961577462}
+  synergyWeapons: []
 --- !u!61 &3761738870807820158
 BoxCollider2D:
   m_ObjectHideFlags: 0

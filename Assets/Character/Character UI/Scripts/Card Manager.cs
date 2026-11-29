@@ -82,7 +82,7 @@ public class CardManager : MonoBehaviour
             isDuringPlay = true;
             reloadPanel.SetActive(true);
             reloadBlackTimer += Time.deltaTime;
-            reloadWipe.transform.localScale = new Vector3(1f - (reloadBlackTimer / reloadTime), 1f, 1f);
+            reloadWipe.transform.localScale = new Vector3((1f - (reloadBlackTimer / reloadTime)) *.665f, .05f, 1f);
 
             if(reloadBlackTimer > reloadTime)
             {
@@ -119,17 +119,7 @@ public class CardManager : MonoBehaviour
             }
         }
 
-        if (reload)
-        {
-            reloadString = "Reloading";
-        }
-        else
-        {
-            reloadString = "";
-        }
-
-        boxText.text = "Card: " + newList[index].ToString() + " Reserves: " + reserveWeapons.Count + " Discards: " + discardWeapons.Count
-                + " " + reloadString;
+        boxText.text = "Card: " + newList[index].ToString() + " Reserves: " + reserveWeapons.Count + " Discards: " + discardWeapons.Count;
 
         if (isDuringPlay == true && reloadBlack == false && reload == false)
         {
