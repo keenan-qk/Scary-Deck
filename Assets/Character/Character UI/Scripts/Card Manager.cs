@@ -74,7 +74,7 @@ public class CardManager : MonoBehaviour
             Reload();
         }
 
-        cardTransform = new Vector2(-550 + (275 * newList[index]), 0);
+        cardTransform = new Vector2(-500 + (250 * newList[index]), 0);
         cardSelectorTransform.anchoredPosition = cardTransform;
 
         if(reload)
