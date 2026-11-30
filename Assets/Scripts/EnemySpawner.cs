@@ -4,25 +4,19 @@ public class EnemySpawner : MonoBehaviour
 {
     public GameObject[] spawnableEnemies;
     
-    private bool enemyStatus;
-    private GameObject enemy;
+    [SerializeField] private bool enemyStatus;
+    [SerializeField] private GameObject savedEnemy;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+
     }
 
     // Update is called once per frame
     void Update()
     {
-        if(enemy != null)
-        {
-            if (enemy.activeSelf == false)
-            {
-                enemyStatus = false;
-            }
-        }
+       
     }
 
     public bool GetStatus()
@@ -33,6 +27,22 @@ public class EnemySpawner : MonoBehaviour
     public void SpawnEnemy()
     {
         int randNum = Random.Range(0, spawnableEnemies.Length);
-        enemy = Instantiate(spawnableEnemies[randNum], transform.position, transform.rotation);
+        savedEnemy = Instantiate(spawnableEnemies[randNum], transform.position, transform.rotation);
+        enemyStatus = true;
+
+        Enemy enemyScript = savedEnemy.GetComponent<Enemy>();
+        enemyScript.Initialize(this);
+        if (savedEnemy == null)
+        {
+            Debug.LogWarning("Error in instantiating enemy from spawner");
+        }
+    }
+
+    public void EnemyDead()
+    {
+        enemyStatus = false;
+        savedEnemy = null;
+        Debug.Log("Enemy died");
+        return;
     }
 }

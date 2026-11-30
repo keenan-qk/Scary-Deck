@@ -14,9 +14,13 @@ public class RoomDoor : MonoBehaviour
 	[SerializeField] private Transform spawnPoint;
 	[SerializeField] private GameObject doorBlocker;
 
-	public DoorDirection Direction => direction; 
+    // [Header("Gate Prefab")] // Grey added this
+    [SerializeField] private GameObject gatePrefab; // Grey added this
+
+    public DoorDirection Direction => direction; 
 	public Transform SpawnPoint => spawnPoint;
 	private bool isConnected;
+	private bool isLocked;
 
 	private void OnTriggerEnter2D(Collider2D other)
 	{
@@ -36,5 +40,20 @@ public class RoomDoor : MonoBehaviour
 		{
 			doorBlocker.SetActive(!connected); 
 		}
+	}
+
+	public void GateLocker(bool locked)
+	{
+		isLocked = locked;
+		if (gatePrefab != null)
+		{
+			gatePrefab.SetActive(locked);
+            //Debug.Log("Locking/Unlocking Doors = " + locked);
+        }
+    }
+
+	public bool IsLocked()
+	{
+		return isLocked;
 	}
 }

@@ -1,4 +1,5 @@
 using UnityEngine;
+using System.Collections;
 using System.Collections.Generic; 
 
 [System.Serializable]
@@ -26,7 +27,9 @@ public class RoomManager : MonoBehaviour
 	private GameObject currentRoom;
 	private int currentRoomIndex;
 
-	private int bossRoomIndex = 7; 
+	private int bossRoomIndex = 7;
+
+	private bool tryGoThroughDoorWait; // Grey added this
 
 	private EnemySpawnManager enemySpawner; // Grey added this
 
@@ -82,20 +85,37 @@ public class RoomManager : MonoBehaviour
 		}
 	}
 
+	void Update() // Grey added this
+	{
+		bool roomEnemyStatus = enemySpawner.RoomEnemyStatus(currentRoomIndex);
+		if (roomEnemyStatus == false)
+		{
+			Debug.Log("Room Cleared");
+		}
+		Gates(currentRoom, roomEnemyStatus);
+    }
+
 	public void TryGoThroughDoor(DoorDirection direction)
 	{
+		if(tryGoThroughDoorWait)
+		{
+			return;
+		}
+
 		foreach (RoomConnection connection in connections)
 		{
 			// Travel from Room A to Room B 
 			if (currentRoomIndex == connection.roomAIndex && direction == connection.doorA)
 			{
-				LoadRoom(connection.roomBIndex, connection.doorB); 
+				LoadRoom(connection.roomBIndex, connection.doorB);
+				StartCoroutine(Wait());
 				return; 
 			}
 			// Travel from Room B to Room A 
 			if (currentRoomIndex == connection.roomBIndex && direction == connection.doorB)
 			{
-				LoadRoom(connection.roomAIndex, connection.doorA); 
+				LoadRoom(connection.roomAIndex, connection.doorA);
+				StartCoroutine(Wait());
 				return; 
 			}
 		}
@@ -381,7 +401,13 @@ public class RoomManager : MonoBehaviour
 
 	private void ConfigureRoomDoors(GameObject room, int roomIndex)
 	{
-		RoomDoor[] doors = room.GetComponentsInChildren<RoomDoor>(true); 
+		RoomDoor[] doors = room.GetComponentsInChildren<RoomDoor>(true);
+
+		bool locked = false;
+		if (enemySpawner.RoomEnemyStatus(roomIndex) == true)
+		{
+			locked = true;
+		}
 
 		foreach (RoomDoor door in doors)
 		{
@@ -397,7 +423,9 @@ public class RoomManager : MonoBehaviour
 				}
 			}
 
+
 			door.SetConnected(connected);
+			door.GateLocker(locked);
 			Debug.Log(
    				"Room: " + roomPrefabs[roomIndex].name +
 				" | Door: " + door.Direction +
@@ -418,8 +446,28 @@ public class RoomManager : MonoBehaviour
 		}
 	}
 
-	public int GetRoomNum()
+	public int GetRoomNum() // Grey added this
 	{
 		return currentRoomIndex;
+	}
+
+	private IEnumerator Wait()
+	{
+		tryGoThroughDoorWait = true;
+
+		yield return new WaitForSeconds(.1f);
+
+		tryGoThroughDoorWait = false;
+
+		yield return null;
+	}
+
+	public void Gates(GameObject room, bool locked)
+	{
+        RoomDoor[] doors = room.GetComponentsInChildren<RoomDoor>(true);
+		foreach(RoomDoor door in doors)
+		{
+			door.GateLocker(locked);
+        }
 	}
 }

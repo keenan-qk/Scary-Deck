@@ -34,6 +34,11 @@ public class EnemySpawnManager : MonoBehaviour
     {
         int current = rm.GetRoomNum();
         rooms[current].enemyStatus = RoomEnemyStatus(current);
+
+        //if (rooms[current].enemyStatus == false)
+        //{
+        //    rm.Gates(roomPrefabs[current]);
+        //}
     }
 
     public void AddRooms()
@@ -62,6 +67,7 @@ public class EnemySpawnManager : MonoBehaviour
         {
             if (temp[j].GetStatus() == true)
             {
+                //Debug.Log("Enemy " + temp[j].name + " is still alive");
                 return true;
             }
         }
