@@ -5,6 +5,7 @@ public class Room
 {
     public bool enemyStatus;
     public EnemySpawner[] spawners;
+    public BossSpawner[] bossSpawners; 
     public int index;
 }
 
@@ -33,7 +34,15 @@ public class EnemySpawnManager : MonoBehaviour
     void Update()
     {
         int current = rm.GetRoomNum();
-        rooms[current].enemyStatus = RoomEnemyStatus(current);
+        if (current < roomPrefabs.Length)
+        {
+            rooms[current].enemyStatus = RoomEnemyStatus(current);
+        }
+        else
+        {
+            rooms[current].enemyStatus = RoomBossStatus(current);
+        }
+        
 
         //if (rooms[current].enemyStatus == false)
         //{
@@ -43,7 +52,7 @@ public class EnemySpawnManager : MonoBehaviour
 
     public void AddRooms()
     {
-        for(int i = 0; i < roomPrefabs.Length; i++)
+        for(int i = 0; i < roomPrefabs.Length-1; i++)
         {
             rooms[i] = new Room();
             rooms[i].index = i;
@@ -51,6 +60,11 @@ public class EnemySpawnManager : MonoBehaviour
             //GameObject temp = roomPrefabs[i].Find("EnemySpawnPoints");
             rooms[i].spawners = roomPrefabs[i].GetComponentsInChildren<EnemySpawner>();
         }
+        int temp = roomPrefabs.Length - 1;
+        rooms[temp] = new Room();
+        rooms[temp].index = temp;
+        rooms[temp].enemyStatus = true;
+        rooms[temp].bossSpawners = roomPrefabs[temp].GetComponentsInChildren<BossSpawner>();
     }
 
     public void RoomSetup(GameObject[] prefabs)
@@ -72,6 +86,18 @@ public class EnemySpawnManager : MonoBehaviour
             }
         }
 
+        return false;
+    }
+
+    public bool RoomBossStatus(int currentRoom)
+    {
+        BossSpawner temp = rooms[currentRoom].bossSpawners[0];
+        if(temp.GetStatus() == true)
+        {
+            return true;
+        }
+
+        Debug.Log("YOUVE FINISHED THE GAME");
         return false;
     }
 
