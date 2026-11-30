@@ -119,28 +119,17 @@ public class RoomManager : MonoBehaviour
 			if (currentRoomIndex == connection.roomAIndex && direction == connection.doorA)
 			{
 				LoadRoom(connection.roomBIndex, connection.doorB);
-				StartCoroutine(Wait2());
+				StartCoroutine(Wait());
 				return; 
 			}
 			// Travel from Room B to Room A 
 			if (currentRoomIndex == connection.roomBIndex && direction == connection.doorB)
 			{
 				LoadRoom(connection.roomAIndex, connection.doorA);
-				StartCoroutine(Wait2());
+				StartCoroutine(Wait());
 				return; 
 			}
 		}
-	}
-
-	private IEnumerator Wait2()
-	{
-		tryGoThroughDoorWait = true;
-
-		yield return new WaitForSeconds(.1f);
-
-		tryGoThroughDoorWait = false;
-
-		yield return null;
 	}
 
 	public void LoadRoom(int roomIndex, DoorDirection? entryDirection = null)

@@ -13,6 +13,7 @@ public class EnemySpawnManager : MonoBehaviour
 {
     
     private int[] enemyStatus;
+    [SerializeField] private GameObject orb;
 
     private GameObject[] roomPrefabs;
     private Room[] rooms;
@@ -86,6 +87,10 @@ public class EnemySpawnManager : MonoBehaviour
             }
         }
 
+        if (rooms[currentRoom].enemyStatus == true)
+        {
+            Instantiate(orb);
+        }
         return false;
     }
 
