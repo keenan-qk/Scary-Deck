@@ -38,8 +38,6 @@ public class RoomManager : MonoBehaviour
 
 	public static RoomManager Instance { get; private set; }
 
-	private bool tryGoThroughDoorWait; //ZACH ADDED THIS
-
 	private void Awake()
 	{
 		Instance = this;
@@ -130,17 +128,6 @@ public class RoomManager : MonoBehaviour
 				return; 
 			}
 		}
-	}
-
-	private IEnumerator Wait()
-	{
-		tryGoThroughDoorWait = true;
-
-		yield return new WaitForSeconds(.1f);
-
-		tryGoThroughDoorWait = false;
-
-		yield return null;
 	}
 
 	public void LoadRoom(int roomIndex, DoorDirection? entryDirection = null)
