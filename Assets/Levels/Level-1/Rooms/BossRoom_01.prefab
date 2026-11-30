@@ -3378,7 +3378,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b01c31aed8cd3aa4cbb43aeb8ac48380, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossSpawner
-  bossPrefab: {fileID: 0}
+  bossPrefab: {fileID: 2460756566071125054, guid: 0d5edf2c45107534f8a123d9d29cc5a1, type: 3}
   enemyStatus: 0
   savedEnemy: {fileID: 0}
 --- !u!1 &7255726767425321354

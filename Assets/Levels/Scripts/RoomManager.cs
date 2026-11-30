@@ -88,7 +88,15 @@ public class RoomManager : MonoBehaviour
 
 	void Update() // Grey added this
 	{
-		bool roomEnemyStatus = enemySpawner.RoomEnemyStatus(currentRoomIndex);
+		bool roomEnemyStatus;
+        if (currentRoomIndex == bossRoomIndex)
+        {
+            roomEnemyStatus = enemySpawner.RoomBossStatus(currentRoomIndex);
+        }
+		else
+		{
+            roomEnemyStatus = enemySpawner.RoomEnemyStatus(currentRoomIndex);
+        }
 		if (roomEnemyStatus == false)
 		{
 			Debug.Log("Room Cleared");
@@ -407,10 +415,21 @@ public class RoomManager : MonoBehaviour
 		RoomDoor[] doors = room.GetComponentsInChildren<RoomDoor>(true);
 
 		bool locked = false;
-		if (enemySpawner.RoomEnemyStatus(roomIndex) == true)
+		if(roomIndex == bossRoomIndex)
 		{
-			locked = true;
-		}
+            if (enemySpawner.RoomBossStatus(roomIndex) == true)
+            {
+                locked = true;
+            }
+        }
+		else
+		{
+            if (enemySpawner.RoomEnemyStatus(roomIndex) == true)
+            {
+                locked = true;
+            }
+        }
+		
 
 		foreach (RoomDoor door in doors)
 		{

@@ -34,7 +34,7 @@ public class EnemySpawnManager : MonoBehaviour
     void Update()
     {
         int current = rm.GetRoomNum();
-        if (current < roomPrefabs.Length)
+        if (current < roomPrefabs.Length-1)
         {
             rooms[current].enemyStatus = RoomEnemyStatus(current);
         }
@@ -104,12 +104,27 @@ public class EnemySpawnManager : MonoBehaviour
     public void Spawn(int currentRoom)
     {
         Room r = rooms[currentRoom];
-        if (r.enemyStatus == true)
+        if (currentRoom == roomPrefabs.Length - 1)
         {
-            for(int k = 0; k < r.spawners.Length; k++)
+            if (r.enemyStatus == true)
             {
-                r.spawners[k].SpawnEnemy();
+                r.bossSpawners[0].SpawnEnemy();
+                //for (int k = 0; k < r.bossSpawners.Length; k++)
+                //{
+                //    r.bossSpawners[k].SpawnEnemy();
+                //}
             }
         }
+        else
+        {
+            if (r.enemyStatus == true)
+            {
+                for (int k = 0; k < r.spawners.Length; k++)
+                {
+                    r.spawners[k].SpawnEnemy();
+                }
+            }
+        }
+        
     }
 }
