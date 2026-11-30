@@ -38,7 +38,7 @@ public class RoomManager : MonoBehaviour
 
 	public static RoomManager Instance { get; private set; }
 
-	private bool tryGoThroughDoorWait; //ZACH ADDED THIS
+	//private bool tryGoThroughDoorWait; //ZACH ADDED THIS
 
 	private void Awake()
 	{
@@ -119,20 +119,20 @@ public class RoomManager : MonoBehaviour
 			if (currentRoomIndex == connection.roomAIndex && direction == connection.doorA)
 			{
 				LoadRoom(connection.roomBIndex, connection.doorB);
-				StartCoroutine(Wait());
+				StartCoroutine(Wait2());
 				return; 
 			}
 			// Travel from Room B to Room A 
 			if (currentRoomIndex == connection.roomBIndex && direction == connection.doorB)
 			{
 				LoadRoom(connection.roomAIndex, connection.doorA);
-				StartCoroutine(Wait());
+				StartCoroutine(Wait2());
 				return; 
 			}
 		}
 	}
 
-	private IEnumerator Wait()
+	private IEnumerator Wait2()
 	{
 		tryGoThroughDoorWait = true;
 
