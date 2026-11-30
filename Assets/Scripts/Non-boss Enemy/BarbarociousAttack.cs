@@ -1,8 +1,12 @@
 using UnityEngine;
+using System;
 using System.Collections;
+using System.Collections.Generic;
 
-public class EnemyAttack : MonoBehaviour
+public class BarbarociousAttack : MonoBehaviour
 {
+    public Vector3 oldPosition;
+
     [Tooltip("How long enemy hitbox will remain active for upon attack")]
     public float time;
     [Tooltip("Does the attack stun the player")]
@@ -11,58 +15,63 @@ public class EnemyAttack : MonoBehaviour
     public float stunTime;
 
     private GameObject character;
-    private int damage;
-    private float timer;
+    public int damage;
+    private float timer = 0f;
+    public  float degreeOfRotation;
+    private float iniAngle;
 
-    void Awake()
+    public void Awake()
     {
         GameObject[] temp = GameObject.FindGameObjectsWithTag("Player");
         character = temp[0];
     }
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public void Start()
     {
-
+        oldPosition = gameObject.transform.position;
+        iniAngle = gameObject.transform.eulerAngles.z + (45 - (degreeOfRotation / 2) + 45);
+        gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 0, iniAngle));
     }
 
-    // Update is called once per frame
-    void Update()
+    public void Update()
     {
-        if(timer > 0f)
+        timer += Time.deltaTime;
+        if (degreeOfRotation != 0)
         {
-            timer -= Time.deltaTime; 
+            gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 0, iniAngle +
+                (timer * (degreeOfRotation / time))));
         }
-        else
+
+        if (timer > time)
         {
             gameObject.SetActive(false);
         }
     }
 
-    private void OnTriggerStay2D(Collider2D collision)
+    public void OnTriggerStay2D(Collider2D collision)
     {
         if (collision.gameObject == character)
         {
             AttackHit(character);
             gameObject.SetActive(false);
         }
-        
+
     }
 
-    void AttackHit(GameObject cha)
+    public void AttackHit(GameObject cha)
     {
         Debug.Log("Attack has hit");
         cha.GetComponent<Character>().TakeDamage(damage);
-        if(stuns)
+        if (stuns)
         {
             cha.GetComponent<Character>().Stun(stunTime);
         }
     }
 
-    public void MeleeAttack(int dam)
+    public void Attack(int dam)
     {
         damage = dam;
         gameObject.SetActive(true);
-        timer = time;
+        timer = 0f;
     }
 }

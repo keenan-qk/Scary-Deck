@@ -60,6 +60,7 @@ public class BossEnemy : MonoBehaviour
     private int attackCounter; // Counter for what attack is up next in the sequence
     private float clawAttackDistance;
     private float howlAttackDistance;
+    private BossSpawner mySpawner;
 
     void Awake()
     {
@@ -105,6 +106,11 @@ public class BossEnemy : MonoBehaviour
         }
     }
 
+    public void Initialize(BossSpawner spawner)
+    {
+        mySpawner = spawner;
+    }
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -126,7 +132,9 @@ public class BossEnemy : MonoBehaviour
         if (health <= 0)
         {
             health = 0;
-            Destroy(gameObject);
+            mySpawner.EnemyDead();
+            gameObject.SetActive(false);
+            Finished();
         }
     }
 
@@ -336,5 +344,10 @@ public class BossEnemy : MonoBehaviour
         sprintingFlag = 0;
         rend.material.SetColor("_Color", stunColor);
         Debug.Log("Stunned");
+    }
+
+    public void Finished() // Destroy object once done
+    {
+        Destroy(gameObject);
     }
 }

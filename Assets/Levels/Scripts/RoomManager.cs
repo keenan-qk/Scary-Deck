@@ -1,6 +1,6 @@
 using UnityEngine;
-using System.Collections.Generic;
 using System.Collections;
+using System.Collections.Generic; 
 
 [System.Serializable]
 public class RoomConnection
@@ -27,9 +27,13 @@ public class RoomManager : MonoBehaviour
 	private GameObject currentRoom;
 	private int currentRoomIndex;
 
-	private int bossRoomIndex = 7; 
+	private int bossRoomIndex = 7;
 
-	[Header("Rooms Per Run")]
+	private bool tryGoThroughDoorWait; // Grey added this
+
+	private EnemySpawnManager enemySpawner; // Grey added this
+
+    [Header("Rooms Per Run")]
 	[SerializeField] private int roomsPerRun = 5;
 
 	public static RoomManager Instance { get; private set; }
@@ -38,8 +42,10 @@ public class RoomManager : MonoBehaviour
 
 	private void Awake()
 	{
-		Instance = this; 
-	}
+		Instance = this;
+		enemySpawner = (GameObject.Find("EnemyManager")).GetComponent<EnemySpawnManager>(); // Grey added this
+        enemySpawner.RoomSetup(roomPrefabs); // Grey added this
+    }
 
 	private void Start()
 	{
@@ -55,9 +61,11 @@ public class RoomManager : MonoBehaviour
 
 		for (int attempt = 0; attempt < 51; attempt++)
 		{
-			GenerateRooms(); 
+			GenerateRooms();
+            enemySpawner.AddRooms(); // Grey added this
 
-			if (GenerateConnections())
+			//Debug.Log("Attempt - #" + attempt); // Grey added this
+            if (GenerateConnections())
 			{
 				roomsGenerated = true; 
 				Debug.Log("Rooms generated successfully!");
@@ -82,6 +90,21 @@ public class RoomManager : MonoBehaviour
 		}
 	}
 
+	void Update() // Grey added this
+	{
+		bool roomEnemyStatus;
+        if (currentRoomIndex == bossRoomIndex)
+        {
+            roomEnemyStatus = enemySpawner.RoomBossStatus(currentRoomIndex);
+        }
+		else
+		{
+            roomEnemyStatus = enemySpawner.RoomEnemyStatus(currentRoomIndex);
+        }
+		
+		Gates(currentRoom, roomEnemyStatus);
+    }
+
 	public void TryGoThroughDoor(DoorDirection direction)
 	{
 		if(tryGoThroughDoorWait)
@@ -91,19 +114,20 @@ public class RoomManager : MonoBehaviour
 
 		foreach (RoomConnection connection in connections)
 		{
+			
 			// Travel from Room A to Room B 
 			if (currentRoomIndex == connection.roomAIndex && direction == connection.doorA)
 			{
 				LoadRoom(connection.roomBIndex, connection.doorB);
-                StartCoroutine(Wait());
-                return; 
+				StartCoroutine(Wait());
+				return; 
 			}
 			// Travel from Room B to Room A 
 			if (currentRoomIndex == connection.roomBIndex && direction == connection.doorB)
 			{
 				LoadRoom(connection.roomAIndex, connection.doorA);
-                StartCoroutine(Wait());
-                return; 
+				StartCoroutine(Wait());
+				return; 
 			}
 		}
 	}
@@ -135,6 +159,7 @@ public class RoomManager : MonoBehaviour
 		}
 
 		GameObject newRoom = Instantiate(roomPrefabs[roomIndex], Vector3.zero, Quaternion.identity);
+		Debug.Log("Loading Room " + roomPrefabs[roomIndex].name);
 
 		RoomDoor entryDoor = null; 
 
@@ -165,7 +190,8 @@ public class RoomManager : MonoBehaviour
 
 		currentRoom = newRoom;
 		currentRoomIndex = roomIndex;
-		ConfigureRoomDoors(currentRoom, currentRoomIndex); 
+        enemySpawner.Spawn(currentRoomIndex);
+        ConfigureRoomDoors(currentRoom, currentRoomIndex); 
 
 		if (entryDoor != null)
 		{
@@ -209,7 +235,7 @@ public class RoomManager : MonoBehaviour
 
 		selectedRooms.RemoveAll(index => index == bossRoomIndex); 
 		selectedRooms.Add(bossRoomIndex);
-	}
+    }
 
 	public void CheckRoomDoors()
 	{
@@ -398,7 +424,24 @@ public class RoomManager : MonoBehaviour
 
 	private void ConfigureRoomDoors(GameObject room, int roomIndex)
 	{
-		RoomDoor[] doors = room.GetComponentsInChildren<RoomDoor>(true); 
+		RoomDoor[] doors = room.GetComponentsInChildren<RoomDoor>(true);
+
+		bool locked = false;
+		if(roomIndex == bossRoomIndex)
+		{
+            if (enemySpawner.RoomBossStatus(roomIndex) == true)
+            {
+                locked = true;
+            }
+        }
+		else
+		{
+            if (enemySpawner.RoomEnemyStatus(roomIndex) == true)
+            {
+                locked = true;
+            }
+        }
+		
 
 		foreach (RoomDoor door in doors)
 		{
@@ -406,15 +449,37 @@ public class RoomManager : MonoBehaviour
 
 			foreach (RoomConnection connection in connections)
 			{
+
 				if ((connection.roomAIndex == roomIndex && connection.doorA == door.Direction) || 
 				(connection.roomBIndex == roomIndex && connection.doorB == door.Direction))
 				{
 					connected = true;
-					break; 
+					if(connection.doorA == door.Direction) // Grey Added This
+					{
+						//Debug.Log(
+						//	"Room: " + roomPrefabs[roomIndex].name +
+						//	" | Door: " + door.Direction +
+						//		" | Connected: " + connected +
+						//		" | Connected Room: " + roomPrefabs[connection.roomBIndex].name
+						//);
+                    }
+                    if (connection.doorB == door.Direction) // Grey Added This
+                    {
+                        //Debug.Log(
+                        //    "Room: " + roomPrefabs[roomIndex].name +
+                        //    " | Door: " + door.Direction +
+                        //        " | Connected: " + connected +
+                        //        " | Connected Room: " + roomPrefabs[connection.roomAIndex].name
+                        //);
+                    }
+                    break; 
 				}
+
 			}
 
+
 			door.SetConnected(connected);
+			door.GateLocker(locked);
 			Debug.Log(
    				"Room: " + roomPrefabs[roomIndex].name +
 				" | Door: " + door.Direction +
@@ -433,5 +498,30 @@ public class RoomManager : MonoBehaviour
 			doors[i] = doors[randomIndex]; 
 			doors[randomIndex] = temp; 
 		}
+	}
+
+	public int GetRoomNum() // Grey added this
+	{
+		return currentRoomIndex;
+	}
+
+	private IEnumerator Wait()
+	{
+		tryGoThroughDoorWait = true;
+
+		yield return new WaitForSeconds(.1f);
+
+		tryGoThroughDoorWait = false;
+
+		yield return null;
+	}
+
+	public void Gates(GameObject room, bool locked)
+	{
+        RoomDoor[] doors = room.GetComponentsInChildren<RoomDoor>(true);
+		foreach(RoomDoor door in doors)
+		{
+			door.GateLocker(locked);
+        }
 	}
 }
