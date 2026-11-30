@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.WSA;
 
 public class Character : MonoBehaviour
 {
@@ -17,7 +18,10 @@ public class Character : MonoBehaviour
     private List<WeaponData> boonWeapons; //list of available boons from the start
 
     public bool stunned = false;
+    public GameObject MIRRORED_WEAPONS;
     private float stunTimer;
+    private float slowDown;
+    private bool fist;
 
     void Awake()
     {
@@ -26,6 +30,10 @@ public class Character : MonoBehaviour
 
     void Start()
     {
+        fist = false;
+
+        slowDown = 1f;
+
         rb = GetComponent<Rigidbody2D>();
         movement = new Vector3();
         rb.freezeRotation = true;
@@ -39,12 +47,29 @@ public class Character : MonoBehaviour
         {
             stunTimer -= Time.deltaTime;
         }
-        else
+        else if(!fist)
         {
+            if(CardManager.isDuringPlay == false)
+            {
+                rb.linearVelocity = new Vector3(0, 0, 0);
+                return;
+            }
+
             movement.x = Input.GetAxisRaw("Horizontal");
             movement.y = Input.GetAxisRaw("Vertical");
 
-            movement *= speed;
+            if (movement.x == -1)
+            {
+                gameObject.transform.rotation = Quaternion.Euler(0, 180, 0);
+                MIRRORED_WEAPONS.gameObject.transform.rotation = Quaternion.Euler(0, 0, 0);
+            }
+            else if (movement.x == 1)
+            {
+                gameObject.transform.rotation = Quaternion.Euler(0, 0, 0);
+                MIRRORED_WEAPONS.gameObject.transform.rotation = Quaternion.Euler(0, 0, 0);
+            }
+
+            movement *= speed * slowDown;
 
             rb.linearVelocity = movement;
         }
@@ -55,13 +80,25 @@ public class Character : MonoBehaviour
             CardManager.isDuringPlay = false; //because boon panel is now active play has stopped
             boonPanel.SetActive(true);
         }
+
+        if(Input.GetKeyDown(KeyCode.Q))
+        {
+            Vector2 direction = (new Vector3(3, 3, 0) - gameObject.transform.position).normalized;
+
+            Rigidbody2D rb = gameObject.GetComponent<Rigidbody2D>();
+
+            rb.linearVelocity = direction * 5f;
+        }
         
     }
 
     public void TakeDamage(int damage)
     {
-        currentHp -= damage;
-        hp.setState(currentHp, maxHp);
+        if(!fist)
+        {
+            currentHp -= damage;
+            hp.setState(currentHp, maxHp);
+        }
     }
 
     public void RemoveBoons(WeaponData boonWeapon)
@@ -80,5 +117,38 @@ public class Character : MonoBehaviour
     public void SendBoons(List<WeaponData> bWeapons) //Connected to CharacterBoons script
     {
         boonWeapons = bWeapons;
+    }
+
+    public void ActivateBoonPanel()
+    {
+        boonPanel.GetComponent<BoonManager>().SendBoons(boonWeapons);
+        CardManager.isDuringPlay = false; //because boon panel is now active play has stopped
+        boonPanel.SetActive(true);
+    }
+
+    public void FistOn()
+    {
+        fist = true;
+        rb.linearVelocity = Vector3.zero;
+    }
+
+    public void Fist(Vector3 endPoint, float proSpeed, float times)
+    {
+        Vector2 direction = (endPoint - gameObject.transform.position).normalized;
+
+        Rigidbody2D rb = gameObject.GetComponent<Rigidbody2D>();
+
+        rb.linearVelocity = direction*proSpeed;
+
+        StartCoroutine(Wait(times));
+    }
+
+    IEnumerator Wait(float times)
+    {
+        yield return new WaitForSeconds(times);
+
+        fist = false;
+
+        yield return null;
     }
 }
