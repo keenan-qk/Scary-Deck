@@ -60,6 +60,7 @@ public class BossEnemy : MonoBehaviour
     private int attackCounter; // Counter for what attack is up next in the sequence
     private float clawAttackDistance;
     private float howlAttackDistance;
+    private BossSpawner mySpawner;
 
     void Awake()
     {
@@ -103,6 +104,11 @@ public class BossEnemy : MonoBehaviour
                 Debug.LogWarning("Claw Hitbox for Claw #" + i + " not detected");
             }
         }
+    }
+
+    public void Initialize(BossSpawner spawner)
+    {
+        mySpawner = spawner;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
