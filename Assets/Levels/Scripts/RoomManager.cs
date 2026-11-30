@@ -97,10 +97,7 @@ public class RoomManager : MonoBehaviour
 		{
             roomEnemyStatus = enemySpawner.RoomEnemyStatus(currentRoomIndex);
         }
-		if (roomEnemyStatus == false)
-		{
-			Debug.Log("Room Cleared");
-		}
+		
 		Gates(currentRoom, roomEnemyStatus);
     }
 

@@ -132,7 +132,9 @@ public class BossEnemy : MonoBehaviour
         if (health <= 0)
         {
             health = 0;
-            Destroy(gameObject);
+            mySpawner.EnemyDead();
+            gameObject.SetActive(false);
+            Finished();
         }
     }
 
@@ -342,5 +344,10 @@ public class BossEnemy : MonoBehaviour
         sprintingFlag = 0;
         rend.material.SetColor("_Color", stunColor);
         Debug.Log("Stunned");
+    }
+
+    public void Finished() // Destroy object once done
+    {
+        Destroy(gameObject);
     }
 }
