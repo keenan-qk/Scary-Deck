@@ -83,6 +83,7 @@ public abstract class WeaponBase : MonoBehaviour //foundational base of ALL weap
         if (weaponData.weaponStats.attackBehavior.isOneTimeDestroy)
         {
             Enemy e = trigger.gameObject.GetComponent<Enemy>();
+            BossEnemy b = trigger.gameObject.GetComponent<BossEnemy>();
 
             if (e != null)
             {
@@ -93,18 +94,37 @@ public abstract class WeaponBase : MonoBehaviour //foundational base of ALL weap
                 }
                 Destroy(gameObject);
             }
+            if(b != null)
+            {
+                if (weaponData.weaponStats.damage > 0)
+                {
+                    PostDamage(weaponData.weaponStats.damage, b.transform.position);
+                    b.TakeDamage(weaponData.weaponStats.damage);
+                }
+                Destroy(gameObject);
+            }
+            
         }
         else if (!triggeredObjects.Contains(trigger.gameObject))
         {
             triggeredObjects.Add(trigger.gameObject);
 
             Enemy e = trigger.gameObject.GetComponent<Enemy>();
+            BossEnemy b = trigger.gameObject.GetComponent<BossEnemy>();
             if (e != null)
             {
                 if(weaponData.weaponStats.damage > 0)
                 {
                     PostDamage(weaponData.weaponStats.damage, e.transform.position);
                     e.TakeDamage(weaponData.weaponStats.damage);
+                }
+            }
+            if (b != null)
+            {
+                if(weaponData.weaponStats.damage > 0)
+                {
+                    PostDamage(weaponData.weaponStats.damage, b.transform.position);
+                    b.TakeDamage(weaponData.weaponStats.damage);
                 }
             }
         }
@@ -179,7 +199,7 @@ public abstract class WeaponBase : MonoBehaviour //foundational base of ALL weap
 
     public virtual void PostDamage(int damage, Vector3 targetPosition)
     {
-        MessageSystem.instance.PostMessage(damage.ToString(), targetPosition);
+        //MessageSystem.instance.PostMessage(damage.ToString(), targetPosition);
     }
 }
 
