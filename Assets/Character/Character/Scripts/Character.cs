@@ -74,22 +74,12 @@ public class Character : MonoBehaviour
             rb.linearVelocity = movement;
         }
 
-        if(Input.GetKeyDown(KeyCode.E)) //opens up boon panel (fix later)
-        {
-            boonPanel.GetComponent<BoonManager>().SendBoons(boonWeapons);
-            CardManager.isDuringPlay = false; //because boon panel is now active play has stopped
-            boonPanel.SetActive(true);
-        }
-
-        if(Input.GetKeyDown(KeyCode.Q))
-        {
-            Vector2 direction = (new Vector3(3, 3, 0) - gameObject.transform.position).normalized;
-
-            Rigidbody2D rb = gameObject.GetComponent<Rigidbody2D>();
-
-            rb.linearVelocity = direction * 5f;
-        }
-        
+        //if(Input.GetKeyDown(KeyCode.E)) //opens up boon panel (fix later)
+        //{
+        //    boonPanel.GetComponent<BoonManager>().SendBoons(boonWeapons);
+        //    CardManager.isDuringPlay = false; //because boon panel is now active play has stopped
+        //    boonPanel.SetActive(true);
+        //}        
     }
 
     public void TakeDamage(int damage)

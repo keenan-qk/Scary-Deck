@@ -38,6 +38,8 @@ public class RoomManager : MonoBehaviour
 
 	public static RoomManager Instance { get; private set; }
 
+	//private bool tryGoThroughDoorWait; //ZACH ADDED THIS
+
 	private void Awake()
 	{
 		Instance = this;
