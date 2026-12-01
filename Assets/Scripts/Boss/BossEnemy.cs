@@ -350,4 +350,11 @@ public class BossEnemy : MonoBehaviour
     {
         Destroy(gameObject);
     }
+    
+    public void TakeDamage(int damage) // Enemy takes damage
+    {
+        Debug.Log(damage);
+        health -= damage;
+    }
+
 }

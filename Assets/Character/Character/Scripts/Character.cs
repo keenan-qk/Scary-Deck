@@ -4,7 +4,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.WSA;
+//using UnityEngine.WSA;
 
 public class Character : MonoBehaviour
 {
