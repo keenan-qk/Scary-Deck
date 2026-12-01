@@ -38,6 +38,8 @@ public class Character : MonoBehaviour
         movement = new Vector3();
         rb.freezeRotation = true;
 
+        boonPanel.SetActive(true);
+
         //GetComponent<WeaponManager>().AddWeapon(weaponData);
     }
 
