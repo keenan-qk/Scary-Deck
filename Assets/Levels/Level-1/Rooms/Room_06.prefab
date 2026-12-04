@@ -2831,8 +2831,8 @@ Rigidbody2D:
     m_Bits: 0
   m_Interpolate: 0
   m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 3
+  m_CollisionDetection: 1
+  m_Constraints: 7
 --- !u!66 &2841634490552409167
 CompositeCollider2D:
   m_ObjectHideFlags: 0
