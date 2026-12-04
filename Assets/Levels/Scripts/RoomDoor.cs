@@ -47,6 +47,7 @@ public class RoomDoor : MonoBehaviour
 		if (gatePrefab != null)
 		{
 			gatePrefab.SetActive(locked);
+			gameObject.GetComponent<Collider2D>().enabled = !locked;
             //Debug.Log("Locking/Unlocking Doors = " + locked);
         }
     }

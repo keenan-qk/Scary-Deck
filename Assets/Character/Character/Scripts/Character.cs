@@ -143,4 +143,12 @@ public class Character : MonoBehaviour
 
         yield return null;
     }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("Walls") && fist == true)
+        {
+            rb.linearVelocity = Vector3.zero;
+        }
+    }
 }
