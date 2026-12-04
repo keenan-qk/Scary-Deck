@@ -11,11 +11,15 @@ public class RangedEnemyAttack : MonoBehaviour
     public bool trackPlayer;
     [Tooltip("Delay for projectile to read player movement")]
     public float moveDelay;
+    [Tooltip("Health of projectile")]
+    public int health;
 
     private GameObject character;
     private Rigidbody2D rb;
     private float distance;
     private float timer;
+
+    private Despawn despawner; // For despawning
 
     void Awake()
     {
@@ -23,6 +27,7 @@ public class RangedEnemyAttack : MonoBehaviour
         GameObject[] temp = GameObject.FindGameObjectsWithTag("Player");
         character = temp[0];
         rb = GetComponent<Rigidbody2D>();
+        despawner = GetComponent<Despawn>();
         //enemy = enemyObject.GetComponent<Enemy>();
     }
 
@@ -35,7 +40,11 @@ public class RangedEnemyAttack : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-
+        if(health <= 0)
+        {
+            health = 0;
+            despawner.DespawnObject();
+        }
     }
 
     void FixedUpdate()
@@ -78,5 +87,10 @@ public class RangedEnemyAttack : MonoBehaviour
     {
         rb.linearVelocity = direction * speed;
     }
-    
+
+    public void TakeDamage(int damage) // Projectile takes damage
+    {
+        Debug.Log(damage);
+        health -= damage;
+    }
 }

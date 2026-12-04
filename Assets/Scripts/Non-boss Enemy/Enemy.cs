@@ -77,12 +77,15 @@ public class Enemy : MonoBehaviour
     private Renderer rend; // For changing color of enemy
     private EnemySpawner mySpawner;
 
+    private Despawn despawner; // For despawning
+
 
     void Awake() // For initializing getComponents & stuff
     {
         rigidbody = GetComponent<Rigidbody2D>();
         rend = this.GetComponent<Renderer>();
         GameObject[] temp = GameObject.FindGameObjectsWithTag("Player");
+        despawner = GetComponent<Despawn>();
         if (temp.Length != 0)
         {
             character = temp[0]; // Find player character in scene and then target them
@@ -200,8 +203,7 @@ public class Enemy : MonoBehaviour
         {
             health = 0;
             mySpawner.EnemyDead();
-            gameObject.SetActive(false);
-            Finished();
+            despawner.DespawnObject();
         }
     }
 
@@ -531,11 +533,5 @@ public class Enemy : MonoBehaviour
             rend.material.SetColor("_Color", stunColor);
             Debug.Log("Stunned");
         }
-    }
-
-
-    public void Finished() // Destroy object once done
-    {
-        Destroy(gameObject);
     }
 }
