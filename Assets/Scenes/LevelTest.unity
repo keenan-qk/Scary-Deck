@@ -171,6 +171,18 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2803825690590708512, guid: 9e8a822a0878c7143b6e97fd1358534b, type: 3}
+      propertyPath: m_Mass
+      value: 0.1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7436626603747888225, guid: 9e8a822a0878c7143b6e97fd1358534b, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7436626603747888225, guid: 9e8a822a0878c7143b6e97fd1358534b, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.92
+      objectReference: {fileID: 0}
     - target: {fileID: 8980862904870382478, guid: 9e8a822a0878c7143b6e97fd1358534b, type: 3}
       propertyPath: m_Name
       value: Final Character Prefab
@@ -180,11 +192,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9e8a822a0878c7143b6e97fd1358534b, type: 3}
---- !u!4 &146355970 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1570565507995840076, guid: 9e8a822a0878c7143b6e97fd1358534b, type: 3}
-  m_PrefabInstance: {fileID: 146355969}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &194874189
 GameObject:
   m_ObjectHideFlags: 0
@@ -465,7 +472,7 @@ MonoBehaviour:
   - {fileID: 8609683403155745840, guid: 2c921225448e860d685a17596ac5aebe, type: 3}
   - {fileID: 8609683403155745840, guid: 30bc27cdaa8d13f4aaf929de793601c9, type: 3}
   - {fileID: 8609683403155745840, guid: a0ce9378692507a77be6f3048d106c72, type: 3}
-  player: {fileID: 146355970}
+  player: {fileID: 968165084}
   connections:
   - roomAIndex: 0
     doorA: 0
@@ -476,6 +483,11 @@ MonoBehaviour:
     roomBIndex: 2
     doorB: 1
   roomsPerRun: 5
+--- !u!4 &968165084 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 7436626603747888225, guid: 9e8a822a0878c7143b6e97fd1358534b, type: 3}
+  m_PrefabInstance: {fileID: 146355969}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1430362628
 GameObject:
   m_ObjectHideFlags: 0
@@ -681,7 +693,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &1776104285
 MonoBehaviour:
   m_ObjectHideFlags: 0

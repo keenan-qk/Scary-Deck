@@ -150,5 +150,11 @@ public class Character : MonoBehaviour
         {
             rb.linearVelocity = Vector3.zero;
         }
+
+        if(collision.gameObject.CompareTag("Untagged") || collision.gameObject.CompareTag("Walls"))
+        {
+            string name = collision.gameObject.name;
+            Debug.LogWarning("Collided with: " + name);
+        }
     }
 }
