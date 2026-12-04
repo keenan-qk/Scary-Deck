@@ -457,7 +457,7 @@ MonoBehaviour:
   - {fileID: 969813787221283406, guid: 893c90f83d501a142af46ee2475de7f7, type: 3}
   - {fileID: 5438155548471903269, guid: 67e08b3d94e3c0947831fcd2712aae64, type: 3}
   - {fileID: 6794406937477719023, guid: 4b47b5686e8b03446b1763accc98ddd7, type: 3}
-  enemyStatus: 0
+  enemyStatus: 1
   savedEnemy: {fileID: 0}
 --- !u!1 &5235345129238714487
 GameObject:
@@ -2970,5 +2970,5 @@ MonoBehaviour:
   - {fileID: 969813787221283406, guid: 893c90f83d501a142af46ee2475de7f7, type: 3}
   - {fileID: 5438155548471903269, guid: 67e08b3d94e3c0947831fcd2712aae64, type: 3}
   - {fileID: 6794406937477719023, guid: 4b47b5686e8b03446b1763accc98ddd7, type: 3}
-  enemyStatus: 0
+  enemyStatus: 1
   savedEnemy: {fileID: 0}
