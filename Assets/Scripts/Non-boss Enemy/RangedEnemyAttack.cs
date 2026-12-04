@@ -69,11 +69,11 @@ public class RangedEnemyAttack : MonoBehaviour
         if (collision.gameObject == character)
         {
             RangedAttackHit(character);
-            Destroy(gameObject);
+            despawner.DespawnObject();
         }
         else if (collision.gameObject.CompareTag("Walls"))
         {
-            Destroy(gameObject);
+            despawner.DespawnObject();
         }
     }
 
