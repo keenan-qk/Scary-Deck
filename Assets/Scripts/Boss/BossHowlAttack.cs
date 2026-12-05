@@ -35,6 +35,7 @@ public class BossHowlAttack : MonoBehaviour
         {
             gameObject.SetActive(false);
             boss.GetComponent<BossEnemy>().HowlEnded();
+            realTimer = timer;
         }
     }
 

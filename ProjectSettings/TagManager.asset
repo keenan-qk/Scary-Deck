@@ -12,6 +12,7 @@ TagManager:
   - Flyer
   - Active-Patrol
   - Inactive-Patrol
+  - Projectile
   layers:
   - Default
   - TransparentFX

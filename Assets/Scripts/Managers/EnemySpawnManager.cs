@@ -7,6 +7,7 @@ public class Room
     public EnemySpawner[] spawners;
     public BossSpawner[] bossSpawners; 
     public int index;
+    public Transform orbSpawn;
 }
 
 public class EnemySpawnManager : MonoBehaviour
@@ -58,8 +59,8 @@ public class EnemySpawnManager : MonoBehaviour
             rooms[i] = new Room();
             rooms[i].index = i;
             rooms[i].enemyStatus = true;
-            //GameObject temp = roomPrefabs[i].Find("EnemySpawnPoints");
             rooms[i].spawners = roomPrefabs[i].GetComponentsInChildren<EnemySpawner>();
+            rooms[i].orbSpawn = roomPrefabs[i].transform.Find("OrbSpawn");
         }
         int temp = roomPrefabs.Length - 1;
         rooms[temp] = new Room();
@@ -87,9 +88,10 @@ public class EnemySpawnManager : MonoBehaviour
             }
         }
 
-        if (rooms[currentRoom].enemyStatus == true)
+        if (rooms[currentRoom].enemyStatus == true && rooms[currentRoom].orbSpawn != null)
         {
-            Instantiate(orb);
+            Transform pos = rooms[currentRoom].orbSpawn.transform;
+            Instantiate(orb, pos.position, pos.rotation);
         }
         return false;
     }

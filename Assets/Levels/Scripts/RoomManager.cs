@@ -19,7 +19,7 @@ public class RoomManager : MonoBehaviour
 	private List<int> selectedRooms = new List<int>(); 
 
 	[Header("Player")]
-	[SerializeField] private Transform player; 
+	[SerializeField] private Transform player;
 
 	[Header("Door Connections")]
 	[SerializeField] private RoomConnection[] connections; 
@@ -187,7 +187,24 @@ public class RoomManager : MonoBehaviour
 			player.position = entryDoor.SpawnPoint.position;
 		}
 
-	}
+		// For despawning projectiles and orb on room load
+        GameObject[] projectiles = GameObject.FindGameObjectsWithTag("Projectile");
+        if (projectiles != null)
+        {
+            for (int i = 0; i < projectiles.Length; i++)
+            {
+                Despawn d = projectiles[i].GetComponent<Despawn>();
+                d.DespawnObject();
+            }
+        }
+		GameObject orb = GameObject.Find("ORB(Clone)");
+		if (orb != null)
+		{
+			Despawn d = orb.GetComponent<Despawn>();
+			d.DespawnObject();
+		}
+
+    }
 
 	public void GenerateRooms()
 	{

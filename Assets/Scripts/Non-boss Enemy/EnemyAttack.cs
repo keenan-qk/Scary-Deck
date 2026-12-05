@@ -13,13 +13,14 @@ public class EnemyAttack : MonoBehaviour
     public bool stuns;
     [Tooltip("How long does attack stun player if at all")]
     public float stunTime;
-    //public bool rotates = false;
 
     private GameObject character;
     public int damage;
-    private float timer;
+
+    [SerializeField] private float timer;
     public float degreeOfRotation;
     private float iniAngle;
+
 
     public void Awake()
     {
@@ -29,35 +30,28 @@ public class EnemyAttack : MonoBehaviour
 
     public void Start()
     {
-        //oldPosition = gameObject.transform.position;
-        //iniAngle = gameObject.transform.eulerAngles.z + (45 - (degreeOfRotation / 2) + 45);
-        //gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 0, iniAngle));
-        //gameObject.SetActive(false);
+
     }
 
     public void Update()
     {
-        timer += Time.deltaTime;
-        if (degreeOfRotation != 0)
+        if (timer < time)
         {
-            gameObject.transform.rotation = Quaternion.Euler(new Vector3(0, 0, iniAngle +
-                (timer * (degreeOfRotation / time))));
-        }
+            timer += Time.deltaTime;
 
-        if (timer > time)
+        }
+        else if (timer >= time)
         {
             gameObject.SetActive(false);
         }
     }
 
-    public void OnTriggerStay2D(Collider2D collision)
+    public void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.gameObject == character)
         {
             AttackHit(character);
-            gameObject.SetActive(false);
         }
-
     }
 
     public void AttackHit(GameObject cha)
@@ -68,12 +62,16 @@ public class EnemyAttack : MonoBehaviour
         {
             cha.GetComponent<Character>().Stun(stunTime);
         }
+        gameObject.SetActive(false);
     }
 
     public void Attack(int dam)
     {
+        Debug.LogWarning("Attack Load");
         damage = dam;
         gameObject.SetActive(true);
-        timer = time;
+        //Collider2D c = GetComponent<Collider2D>();
+        //c.isTrigger = true;
+        timer = 0;
     }
 }

@@ -84,6 +84,7 @@ public abstract class WeaponBase : MonoBehaviour //foundational base of ALL weap
         {
             Enemy e = trigger.gameObject.GetComponent<Enemy>();
             BossEnemy b = trigger.gameObject.GetComponent<BossEnemy>();
+            RangedEnemyAttack p = trigger.gameObject.GetComponent<RangedEnemyAttack>();
 
             if (e != null)
             {
@@ -103,6 +104,14 @@ public abstract class WeaponBase : MonoBehaviour //foundational base of ALL weap
                 }
                 Destroy(gameObject);
             }
+            if(p != null)
+            {
+                if(weaponData.weaponStats.damage > 0)
+                {
+                    PostDamage(weaponData.weaponStats.damage, p.transform.position);
+                    p.TakeDamage(weaponData.weaponStats.damage);
+                }
+            }
             
         }
         else if (!triggeredObjects.Contains(trigger.gameObject))
@@ -111,6 +120,8 @@ public abstract class WeaponBase : MonoBehaviour //foundational base of ALL weap
 
             Enemy e = trigger.gameObject.GetComponent<Enemy>();
             BossEnemy b = trigger.gameObject.GetComponent<BossEnemy>();
+            RangedEnemyAttack p = trigger.gameObject.GetComponent<RangedEnemyAttack>();
+
             if (e != null)
             {
                 if(weaponData.weaponStats.damage > 0)
@@ -125,6 +136,14 @@ public abstract class WeaponBase : MonoBehaviour //foundational base of ALL weap
                 {
                     PostDamage(weaponData.weaponStats.damage, b.transform.position);
                     b.TakeDamage(weaponData.weaponStats.damage);
+                }
+            }
+            if (p != null)
+            {
+                if (weaponData.weaponStats.damage > 0)
+                {
+                    PostDamage(weaponData.weaponStats.damage, p.transform.position);
+                    p.TakeDamage(weaponData.weaponStats.damage);
                 }
             }
         }

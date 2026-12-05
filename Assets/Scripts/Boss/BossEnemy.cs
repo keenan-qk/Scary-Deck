@@ -61,11 +61,13 @@ public class BossEnemy : MonoBehaviour
     private float clawAttackDistance;
     private float howlAttackDistance;
     private BossSpawner mySpawner;
+    private Despawn despawner;
 
     void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         rend = this.GetComponent<Renderer>();
+        despawner = GetComponent<Despawn>();
         GameObject[] temp = GameObject.FindGameObjectsWithTag("Player");
         if (temp.Length != 0)
         {
@@ -133,8 +135,7 @@ public class BossEnemy : MonoBehaviour
         {
             health = 0;
             mySpawner.EnemyDead();
-            gameObject.SetActive(false);
-            Finished();
+            despawner.DespawnObject();
         }
     }
 
@@ -346,11 +347,6 @@ public class BossEnemy : MonoBehaviour
         Debug.Log("Stunned");
     }
 
-    public void Finished() // Destroy object once done
-    {
-        Destroy(gameObject);
-    }
-    
     public void TakeDamage(int damage) // Enemy takes damage
     {
         Debug.Log(damage);
