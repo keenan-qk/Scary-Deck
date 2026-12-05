@@ -113,8 +113,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1425991059767668839, guid: 1d1fb0db7266f5544b43c64521a4e994, type: 3}
+      propertyPath: startDelay
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1425991059767668839, guid: 1d1fb0db7266f5544b43c64521a4e994, type: 3}
       propertyPath: attackSpeed
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1425991059767668839, guid: 1d1fb0db7266f5544b43c64521a4e994, type: 3}
       propertyPath: baseColor.b

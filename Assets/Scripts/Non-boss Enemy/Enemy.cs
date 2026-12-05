@@ -471,6 +471,7 @@ public class Enemy : MonoBehaviour
             rend.material.SetColor("_Color", rechargeColor);
             EnemyAttack temp = hitbox.GetComponent<EnemyAttack>();
             Debug.Log("Attack");
+            hitbox.SetActive(true);
             temp.Attack(damage);
             
             if(movementType.Equals("Sprinter"))

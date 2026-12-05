@@ -100,6 +100,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 741921217448527779, guid: 7952660384a09c8489654fb11d07389e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1710125178384843879, guid: 7952660384a09c8489654fb11d07389e, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.18
@@ -157,6 +161,10 @@ PrefabInstance:
       value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2129789492675444058, guid: 7952660384a09c8489654fb11d07389e, type: 3}
+      propertyPath: startDelay
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2129789492675444058, guid: 7952660384a09c8489654fb11d07389e, type: 3}
       propertyPath: attackDelay
       value: 1
       objectReference: {fileID: 0}
@@ -187,6 +195,14 @@ PrefabInstance:
     - target: {fileID: 2360539144164131580, guid: 7952660384a09c8489654fb11d07389e, type: 3}
       propertyPath: m_SpriteTilingProperty.oldSize.y
       value: 0.17
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516815562172045907, guid: 7952660384a09c8489654fb11d07389e, type: 3}
+      propertyPath: timer
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3516815562172045907, guid: 7952660384a09c8489654fb11d07389e, type: 3}
+      propertyPath: damage
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 4047462380358614345, guid: 7952660384a09c8489654fb11d07389e, type: 3}
       propertyPath: m_Sprite
