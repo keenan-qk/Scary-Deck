@@ -38,6 +38,8 @@ public class Character : MonoBehaviour
         movement = new Vector3();
         rb.freezeRotation = true;
 
+        boonPanel.SetActive(true);
+
         //GetComponent<WeaponManager>().AddWeapon(weaponData);
     }
 
@@ -140,5 +142,19 @@ public class Character : MonoBehaviour
         fist = false;
 
         yield return null;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        if(collision.gameObject.CompareTag("Walls") && fist == true)
+        {
+            rb.linearVelocity = Vector3.zero;
+        }
+
+        if(collision.gameObject.CompareTag("Untagged") || collision.gameObject.CompareTag("Walls"))
+        {
+            string name = collision.gameObject.name;
+            Debug.LogWarning("Collided with: " + name);
+        }
     }
 }

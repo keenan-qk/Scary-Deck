@@ -91,9 +91,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 476c89db83adfb946a346b2e7fe1a026, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttack
+  oldPosition: {x: 0, y: 0, z: 0}
   time: 1
   stuns: 0
   stunTime: 0
+  damage: 0
+  degreeOfRotation: 0
 --- !u!1 &5048431189842007980
 GameObject:
   m_ObjectHideFlags: 0
@@ -107,6 +110,7 @@ GameObject:
   - component: {fileID: 7266250853894750182}
   - component: {fileID: 2360539144164131580}
   - component: {fileID: 2129789492675444058}
+  - component: {fileID: 7846130286456618075}
   m_Layer: 0
   m_Name: Active Patroller Temp
   m_TagString: Active-Patrol
@@ -300,3 +304,15 @@ MonoBehaviour:
   attackColor: {r: 1, g: 0, b: 0, a: 1}
   rechargeColor: {r: 0, g: 0.57254905, b: 0.07058824, a: 1}
   stunColor: {r: 0, g: 0.7921569, b: 1, a: 1}
+--- !u!114 &7846130286456618075
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5048431189842007980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f08ec3a20ca5a764f9854bd7121607a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Despawn

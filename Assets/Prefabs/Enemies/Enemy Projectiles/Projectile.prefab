@@ -13,9 +13,10 @@ GameObject:
   - component: {fileID: 9160199292711521301}
   - component: {fileID: -3595594713607740334}
   - component: {fileID: -8224676016170101801}
+  - component: {fileID: -2535631381690801203}
   m_Layer: 0
   m_Name: Projectile
-  m_TagString: Untagged
+  m_TagString: Projectile
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -184,3 +185,16 @@ MonoBehaviour:
   speed: 2
   trackPlayer: 0
   moveDelay: 0
+  health: 0
+--- !u!114 &-2535631381690801203
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7327132916388499680}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f08ec3a20ca5a764f9854bd7121607a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Despawn

@@ -14,7 +14,6 @@ public class RoomDoor : MonoBehaviour
 	[SerializeField] private Transform spawnPoint;
 	[SerializeField] private GameObject doorBlocker;
 
-    // [Header("Gate Prefab")] // Grey added this
     [SerializeField] private GameObject gatePrefab; // Grey added this
 
     public DoorDirection Direction => direction; 
@@ -48,6 +47,7 @@ public class RoomDoor : MonoBehaviour
 		if (gatePrefab != null)
 		{
 			gatePrefab.SetActive(locked);
+			gameObject.GetComponent<Collider2D>().enabled = !locked;
             //Debug.Log("Locking/Unlocking Doors = " + locked);
         }
     }

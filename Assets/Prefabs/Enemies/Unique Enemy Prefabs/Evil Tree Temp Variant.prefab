@@ -113,8 +113,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1425991059767668839, guid: 1d1fb0db7266f5544b43c64521a4e994, type: 3}
+      propertyPath: startDelay
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1425991059767668839, guid: 1d1fb0db7266f5544b43c64521a4e994, type: 3}
       propertyPath: attackSpeed
-      value: 6
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 1425991059767668839, guid: 1d1fb0db7266f5544b43c64521a4e994, type: 3}
       propertyPath: baseColor.b
@@ -163,6 +167,10 @@ PrefabInstance:
     - target: {fileID: 3959671794085258620, guid: 1d1fb0db7266f5544b43c64521a4e994, type: 3}
       propertyPath: m_Enabled
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5792288976710573849, guid: 1d1fb0db7266f5544b43c64521a4e994, type: 3}
+      propertyPath: m_Mass
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 5792288976710573849, guid: 1d1fb0db7266f5544b43c64521a4e994, type: 3}
       propertyPath: m_Constraints
